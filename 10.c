@@ -3,36 +3,35 @@
 int main()
 {
 
-    int num;
-    do
-    {
-        printf("Enter any number between 1 and 7 : ");
-        scanf("%d", &num);
-    } while (num < 1 || num > 7);
+    int rows;
+    printf("Enter the rows : ");
+    scanf("%d", &rows);
 
-    switch (num)
+    char c = 'A';
+    for (int i = 0; i < rows; i++)
     {
-    case 1:
-        printf("You choose!! Monday");
-        break;
-    case 2:
-        printf("You choose!! Tuesday");
-        break;
-    case 3:
-        printf("You choose!! Wednesday");
-        break;
-    case 4:
-        printf("You choose!! Thursday");
-        break;
-    case 5:
-        printf("You choose!! Friday");
-        break;
-    case 6:
-        printf("You choose!! Saturday");
-        break;
-    case 7:
-        printf("You choose!! Sunday");
-        break;
+        for (int s = 0; s < rows - i - 1; s++)
+            printf(" ");
+
+        for (char c = 'A'; c <= 'A' + i; c++)
+            printf("%c", c);
+        for (char c = 'A' + i - 1; c >= 'A'; c--)
+            printf("%c", c);
+
+        printf("\n");
+    }
+
+    for (int i = rows - 2; i >= 0; i--)
+    {
+        for (int s = 0; s < rows - i - 1; s++)
+            printf(" ");
+
+        for (char c = 'A'; c <= 'A' + i; c++)
+            printf("%c", c);
+        for (char c = 'A' + i - 1; c >= 'A'; c--)
+            printf("%c", c);
+
+        printf("\n");
     }
 
     return 0;
